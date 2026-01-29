@@ -8,8 +8,6 @@ const multer  = require('multer');
 const {storage} = require("../cloudConfig.js");
 const upload = multer({ storage });
 
-
-
 router
 .route("/")
 .get( wrapAsync( listingControllers.index ))
@@ -18,9 +16,8 @@ router
     validateListing, 
     wrapAsync( listingControllers.createListing ));
 
-// new route
-
-    router.get("/new", isLoggedIn,listingControllers.renderNewForm);
+    router
+    .get("/new", isLoggedIn,listingControllers.renderNewForm);
 
     router.route("/:id")
     .get( wrapAsync(listingControllers.showListing))
@@ -28,8 +25,9 @@ router
     .delete( isLoggedIn,isOwner, wrapAsync(listingControllers.destroyListing));
  
 
- // edit route
- router.get("/:id/edit", isLoggedIn, isOwner, wrapAsync(listingControllers.editListing));
 
+ router
+ .get("/:id/edit", isLoggedIn, isOwner,
+     wrapAsync(listingControllers.editListing));
 
  module.exports = router;

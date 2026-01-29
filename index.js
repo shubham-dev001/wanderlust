@@ -10,7 +10,7 @@ const ejsMate = require ("ejs-mate");
 const methodOverride = require("method-override");
 const ExpressError = require("./utils/ExpressError");
 const session = require("express-session");
-const mongoStore = require("connect-mongo");
+const MongoStore = require("connect-mongo").default;
 const flash = require("connect-flash");
 const passport = require("passport");
 const LocalStrategy = require("passport-local");
@@ -20,7 +20,7 @@ const listingRouter = require("./routes/listing.js");
 const reviewRouter = require("./routes/review.js");
 const userRouter = require("./routes/user.js");
 
-// const MONGO_URL = "mongodb://127.0.0.1:27017/wanderlust";     
+    
 
 const dbUrl = process.env.ATLASDB_URL;
 
@@ -44,7 +44,7 @@ app.use(methodOverride("_method"));
 app.engine("ejs", ejsMate);
 app.use(express.static(path.join(__dirname, "/public")));
 
-const store = mongoStore.create({
+const store = MongoStore.create({
     mongoUrl: dbUrl,
     crypto: {
         secret: process.env.SECRET,
@@ -52,7 +52,8 @@ const store = mongoStore.create({
     touchAfter: 24 * 3600,
 });
 
-store.on("error", () => {
+
+store.on("error", function(err) {
     console.log("ERROR in MONGO SESSION STORE", err);
 });
 
@@ -69,10 +70,6 @@ cookie: {
 },
 };
 
-// app.get("/", (req, res) => {
-//     res.send("hi, i am root");
-// });
-
 
 
 app.use(session(sessionOptions));
@@ -84,15 +81,6 @@ passport.use(new LocalStrategy(User.authenticate()));
 
 passport.serializeUser(User.serializeUser());
 passport.deserializeUser(User.deserializeUser());
-
-// app.get("/demouser", async(req, res) => {
-//     let fakeUser = new User({
-//         email: "shubham@1111gmail.com",
-//         username: "shubham",
-//     });
-//     let registerdUser = await User.register(fakeUser, "hello121");
-//     res.send(registerdUser);
-// });
 
 app.use((req, res, next) => {
     res.locals.success = req.flash("success");
@@ -112,7 +100,6 @@ app.use((req, res, next) => {
 app.use((err, req, res, next) => {
     let {statusCode=500, message="something went wrong!"} = err;
     res.status(statusCode).render("error.ejs", { message });
-    // res.status(statusCode).send(message);
     });
 
 app.listen(8080, () => {
