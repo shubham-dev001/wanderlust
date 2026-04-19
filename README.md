@@ -27,7 +27,6 @@ A full-stack Airbnb clone built using *Node.js, **Express.js, **MongoDB Atlas, *
 | *Database* | MongoDB Atlas (with Mongoose ODM)          |
 | *Auth*     | Passport.js (Local Strategy)               |
 | *Media*    | Cloudinary (image uploads)                 |
-| *Location* | Google Maps API / Mapbox (for geocoding)   |
 | *Other*    | Dotenv, Connect-flash, Method-override     |
 
 ---
